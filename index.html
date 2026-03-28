@@ -450,7 +450,7 @@
             transcriptText.innerText = `You: "${text}"`;
             
             try {
-                const res = await fetch('http://127.0.0.1:8000/check-grammar', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ text: text, practice_mode: true, ignore_capitalization: true }) });
+                const res = await fetch('https://akhil8088-xlr8-ai-brain.hf.space/check-grammar', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ text: text, practice_mode: true, ignore_capitalization: true }) });
                 const data = await res.json();
                 qIndex++;
                 aiSpeak(data.tutor_feedback + " " + practiceQuestions[qIndex % practiceQuestions.length]);
